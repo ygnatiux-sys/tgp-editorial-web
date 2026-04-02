@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: ygnatiux-sys/tgp-plataforma-v2
+  repo: ygnatiux-sys/tgp-editorial-web
   branch: main
   base_url: https://tgp-acceso.ygnatiux.workers.dev
 
@@ -17,7 +17,6 @@ media_folder: "public/assets/uploads"
 public_folder: "/assets/uploads"
 
 collections:
-
   # ── ARTÍCULOS ───────────────────────────────────────────────────────────────
   - name: "posts"
     label: "Artículos"
@@ -27,11 +26,35 @@ collections:
     # slug sin fecha para mantener URLs limpias y consistentes con los manuales
     slug: "{{slug}}"
     fields:
-      - { label: "Título",     name: "title",    widget: "string" }
-      - { label: "Subtítulo",  name: "subtitle", widget: "string",   required: false }
-      - { label: "Fecha",      name: "date",     widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "" }
-      - { label: "Hero Image", name: "hero",     widget: "image",    required: false, allow_multiple: false }
-      - { label: "Destacado",  name: "featured", widget: "boolean",  default: false }
+      - { label: "Título", name: "title", widget: "string" }
+      - {
+          label: "Subtítulo",
+          name: "subtitle",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Fecha",
+          name: "date",
+          widget: "datetime",
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          default: "",
+        }
+      - {
+          label: "Hero Image",
+          name: "hero",
+          widget: "image",
+          required: false,
+          allow_multiple: false,
+        }
+      - {
+          label: "Destacado",
+          name: "featured",
+          widget: "boolean",
+          default: false,
+        }
       - label: "Etiquetas"
         name: "tags"
         widget: "list"
@@ -47,8 +70,30 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Título",          name: "title",    widget: "string" }
-      - { label: "Subtítulo",       name: "subtitle", widget: "string",  required: false }
-      - { label: "Imagen Portada",  name: "cover",    widget: "image",   required: false }
-      - { label: "Número de Partes", name: "parts",   widget: "number",  default: 1, value_type: "int", min: 1 }
-      - { label: "Descripción",     name: "body",     widget: "markdown", required: false }
+      - { label: "Título", name: "title", widget: "string" }
+      - {
+          label: "Subtítulo",
+          name: "subtitle",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Imagen Portada",
+          name: "cover",
+          widget: "image",
+          required: false,
+        }
+      - {
+          label: "Número de Partes",
+          name: "parts",
+          widget: "number",
+          default: 1,
+          value_type: "int",
+          min: 1,
+        }
+      - {
+          label: "Descripción",
+          name: "body",
+          widget: "markdown",
+          required: false,
+        }

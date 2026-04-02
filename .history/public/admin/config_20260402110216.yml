@@ -1,0 +1,99 @@
+backend:
+  name: github
+  repo: ygnatiux-sys/tgp-editorial-web
+  branch: main
+  base_url: https://tgp-acceso.ygnatiux.workers.dev
+
+# ── Modo Local (desarrollo sin OAuth) ─────────────────────────────────────────
+# Permite usar el CMS en localhost sin autenticación de GitHub.
+# Requiere ejecutar `npx decap-server` en paralelo con `npm run dev`.
+local_backend: true
+
+# ── Imágenes ──────────────────────────────────────────────────────────────────
+# media_folder: dónde Decap SUBE el archivo físico (relativo a la raíz del repo)
+# public_folder: prefijo que Decap ESCRIBE en el Markdown
+# Resultado: hero: "/assets/uploads/mi-foto.jpg"
+media_folder: "public/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  # ── ARTÍCULOS ───────────────────────────────────────────────────────────────
+  - name: "posts"
+    label: "Artículos"
+    label_singular: "Artículo"
+    folder: "src/content/posts"
+    create: true
+    # slug sin fecha para mantener URLs limpias y consistentes con los manuales
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - {
+          label: "Subtítulo",
+          name: "subtitle",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Fecha",
+          name: "date",
+          widget: "datetime",
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          default: "",
+        }
+      - {
+          label: "Hero Image",
+          name: "hero",
+          widget: "image",
+          required: false,
+          allow_multiple: false,
+        }
+      - {
+          label: "Destacado",
+          name: "featured",
+          widget: "boolean",
+          default: false,
+        }
+      - label: "Etiquetas"
+        name: "tags"
+        widget: "list"
+        required: false
+        field: { label: "Tag", name: "tag", widget: "string" }
+      - { label: "Cuerpo", name: "body", widget: "markdown" }
+
+  # ── SERIES ──────────────────────────────────────────────────────────────────
+  - name: "series"
+    label: "Series"
+    label_singular: "Serie"
+    folder: "src/content/series"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - {
+          label: "Subtítulo",
+          name: "subtitle",
+          widget: "string",
+          required: false,
+        }
+      - {
+          label: "Imagen Portada",
+          name: "cover",
+          widget: "image",
+          required: false,
+        }
+      - {
+          label: "Número de Partes",
+          name: "parts",
+          widget: "number",
+          default: 1,
+          value_type: "int",
+          min: 1,
+        }
+      - {
+          label: "Descripción",
+          name: "body",
+          widget: "markdown",
+          required: false,
+        }
