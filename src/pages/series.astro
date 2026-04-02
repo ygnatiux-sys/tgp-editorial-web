@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import SeriesCard from "../components/SeriesCard.astro";
 import { getCollection } from "astro:content";
+import BackButton from "../components/BackButton.astro";
 
 const seriesCollection = await getCollection("series");
 ---
@@ -21,6 +22,7 @@ const seriesCollection = await getCollection("series");
     <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
 
       <header class="mb-24">
+        <BackButton />
         <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Narrativas — Continuadas</span>
         <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight mb-8">Series</h1>
         <p class="font-sans text-lg text-white/40 max-w-lg leading-relaxed font-light">

@@ -52,10 +52,20 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
                     href={`/posts/${post.slug}`}
                     class="archive-row group flex items-baseline justify-between py-5 border-b border-white/[0.04] hover:border-white/10 transition-all duration-300"
                   >
-                    <div class="flex items-baseline gap-8">
+                    <div class="flex items-center gap-8">
                       <span class="font-sans text-[0.55rem] text-white/15 w-6 shrink-0 tabular-nums">
                         {String(i + 1).padStart(2, '0')}
                       </span>
+                      
+                      <!-- Tiny Thumbnail -->
+                      <div class="w-16 aspect-video overflow-hidden border border-white/5 shrink-0 hidden sm:block">
+                        <img 
+                          src={post.data.hero} 
+                          alt={post.data.title}
+                          class="w-full h-full object-cover lut-cinema group-hover:scale-110 transition-transform duration-500" 
+                        />
+                      </div>
+
                       <h2 class="font-serif text-xl md:text-2xl text-white/60 group-hover:text-white transition-colors duration-300">
                         {post.data.title}
                       </h2>

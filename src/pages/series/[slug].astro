@@ -4,6 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import BackButton from '../../components/BackButton.astro';
 
 export async function getStaticPaths() {
   const seriesCollection = await getCollection('series');
@@ -33,6 +34,11 @@ const { Content } = await render(serie);
 </head>
 <body class="bg-[#0b0b0b] text-[#eaeaea] antialiased">
   <Navbar />
+
+  <!-- Botón volver -->
+  <div class="max-w-4xl mx-auto px-6 pt-28">
+    <BackButton />
+  </div>
 
   <!-- Hero de la serie -->
   <div class="relative h-[60vh] overflow-hidden">

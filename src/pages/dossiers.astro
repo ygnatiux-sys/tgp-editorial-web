@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import { getCollection } from "astro:content";
+import BackButton from "../components/BackButton.astro";
 
 const posts = await getCollection("posts");
 ---
@@ -19,6 +20,8 @@ const posts = await getCollection("posts");
 
     <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
 
+      <BackButton />
+
       <header class="mb-24 border-b border-white/5 pb-16">
         <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Archivo — Documentos</span>
         <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight mb-8">Dossiers</h1>
@@ -30,19 +33,32 @@ const posts = await getCollection("posts");
       {posts.length > 0 ? (
         <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5">
           {posts.map(post => (
-            <a href={`/posts/${post.slug}`} class="dossier-entry group bg-[#0b0b0b] p-10 hover:bg-white/[0.02] transition-colors duration-500">
-              <span class="text-[0.65rem] uppercase tracking-[0.4em] text-white/25 block mb-6">
-                {post.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long' })}
-              </span>
-              <h2 class="font-serif text-3xl md:text-4xl text-white leading-tight mb-4 group-hover:text-white/80 transition-colors">
-                {post.data.title}
-              </h2>
-              {post.data.subtitle && (
-                <p class="font-sans text-sm text-white/40 leading-relaxed font-light">{post.data.subtitle}</p>
-              )}
-              <span class="inline-block mt-8 text-[0.65rem] uppercase tracking-[0.3em] text-white/20 group-hover:text-white/50 transition-colors">
-                Leer dossier →
-              </span>
+            <a href={`/posts/${post.slug}`} class="dossier-entry group bg-[#0b0b0b] hover:bg-white/[0.02] transition-colors duration-500 flex flex-col">
+              <!-- Thumbnail -->
+              <div class="aspect-video overflow-hidden border-b border-white/5">
+                <img 
+                  src={post.data.hero} 
+                  alt={post.data.title}
+                  class="w-full h-full object-cover lut-cinema group-hover:scale-[1.04] transition-transform duration-1000 ease-out" 
+                />
+              </div>
+
+              <div class="p-10 flex-1 flex flex-col">
+                <span class="text-[0.65rem] uppercase tracking-[0.4em] text-white/25 block mb-6">
+                  {post.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long' })}
+                </span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white leading-tight mb-4 group-hover:text-white/80 transition-colors">
+                  {post.data.title}
+                </h2>
+                {post.data.subtitle && (
+                  <p class="font-sans text-sm text-white/40 leading-relaxed font-light line-clamp-3">{post.data.subtitle}</p>
+                )}
+                <div class="mt-auto pt-8">
+                  <span class="inline-block text-[0.65rem] uppercase tracking-[0.3em] text-white/20 group-hover:text-white/50 transition-colors">
+                    Leer dossier →
+                  </span>
+                </div>
+              </div>
             </a>
           ))}
         </div>
