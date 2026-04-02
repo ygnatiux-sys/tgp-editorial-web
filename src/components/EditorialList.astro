@@ -1,0 +1,69 @@
+---
+interface Props {
+  items: any[];
+}
+
+const { items } = Astro.props;
+
+// Función para resaltar palabras entre comillas simples
+const highlightTitle = (title: string) => {
+  if (!title) return '';
+  const parts = title.split(/'(.*?)'/g);
+  return parts.map((part, index) => {
+    if (index % 2 === 1) {
+      return `<strong class="text-purple-300/90 font-bold inline-block transform hover:scale-105 transition-transform duration-500">${part}</strong>`;
+    }
+    return part;
+  }).join('');
+};
+---
+
+<section class="max-w-7xl mx-auto px-6 py-32 flex flex-col gap-32">
+  {items.map((item, index) => {
+    const data = item.data;
+    const image = data.cover || data.hero || data.image;
+    const description = data.subtitle || data.description;
+    const url = item.collection === 'series' ? `/series/${item.slug || item.id}` : `/posts/${item.id || item.slug}`;
+    
+    return (
+      <article 
+        class="group flex flex-col md:flex-row gap-12 md:gap-24 border-b border-white/5 pb-24 hover:border-white/20 transition-all duration-700" 
+        style={`animation-delay: ${index * 150}ms`}
+      >
+        <div class="relative w-full md:w-2/5 aspect-video md:aspect-[4/3] rounded-lg overflow-hidden vignette-cinema bg-[#161616]">
+          <img 
+            src={image} 
+            alt={data.title}
+            class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000 grayscale group-hover:grayscale-0"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0b0b0b]/20"></div>
+        </div>
+        
+        <div class="flex-1 flex flex-col justify-center">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-xs tracking-[0.3em] text-white/30 uppercase">
+              {data.date ? data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long' }) : 'ARCHIVADO'}
+            </span>
+            <div class="h-[1px] flex-1 bg-white/5"></div>
+          </div>
+          
+          <a href={url}>
+            <h2 
+              class="text-3xl md:text-5xl font-serif leading-tight text-white/90 group-hover:text-white transition-colors duration-500"
+              set:html={highlightTitle(data.title)}
+            />
+          </a>
+
+          <p class="mt-6 text-white/50 text-lg leading-relaxed line-clamp-3 max-w-2xl group-hover:text-white/70 transition-colors duration-700">
+            {description}
+          </p>
+          
+          <div class="mt-8 flex items-center gap-3 text-xs tracking-widest text-[#9d81d4] opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+            <span>EXPLORAR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</section>

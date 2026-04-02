@@ -1,9 +1,9 @@
 ---
-import '../styles/global.css';
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import BackButton from "../components/BackButton.astro";
+import CinematicPageHero from "../components/CinematicPageHero.astro";
 
 const posts = await getCollection("posts");
 const sorted = posts.sort((a: CollectionEntry<'posts'>, b: CollectionEntry<'posts'>) =>
@@ -20,23 +20,17 @@ const byYear = sorted.reduce((acc: Record<number, typeof sorted>, post: Collecti
 
 const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
 ---
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="El archivo completo de TGP Project. Todo lo publicado, ordenado cronológicamente." />
-    <title>Archivo | TGP Project</title>
-  </head>
-  <body class="bg-[#0b0b0b] text-[#eaeaea]">
-    <Navbar />
 
-    <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
+<Layout title="Archivo | TGP Project" description="Explora la historia editorial de TGP Project. Registros de pensamiento a través del tiempo.">
 
-      <header class="mb-24">
-        <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Registro — Memoria</span>
-        <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight">Archivo</h1>
-      </header>
+    <CinematicPageHero 
+      title="Memoria & 'Registro'"
+      subtitle="Memoria visual y textual del proyecto. Un registro deliberado sobre la condición contemporánea."
+      category="Memoria — Registro"
+      image="/assets/uploads/tgp-img-50.webp"
+    />
+
+    <main class="pb-32 px-6 max-w-7xl mx-auto">
 
       {years.length > 0 ? (
         <div class="space-y-20">
@@ -62,7 +56,7 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
                         <img 
                           src={post.data.hero} 
                           alt={post.data.title}
-                          class="w-full h-full object-cover lut-cinema group-hover:scale-110 transition-transform duration-500" 
+                          class="w-full h-full object-cover lut-cinema group-hover:scale-105 transition-transform duration-700 ease-out" 
                         />
                       </div>
 
@@ -94,6 +88,5 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
 
     </main>
 
-    <Footer />
-  </body>
-</html>
+</Layout>
+

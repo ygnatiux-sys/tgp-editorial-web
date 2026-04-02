@@ -1,0 +1,399 @@
+---
+// CinematicIntro.astro v3 — Brutalist · Typewriter · PROJECT Elevation · 300vh scroll
+---
+
+<!-- ── FONT → Playfair Display Black Italic ── -->
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap');
+
+  .tgp-intro-font {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 800;
+  }
+
+  /* Flicker de proyector cada ~10s */
+  @keyframes tgp-proj-flicker {
+    0%,88%,90%,92%,94%,96%,100% { opacity: 1; }
+    89%  { opacity: 0.78; }
+    91%  { opacity: 0.92; }
+    93%  { opacity: 0.72; }
+    95%  { opacity: 0.88; }
+  }
+
+  /* Bounce del scroll indicator */
+  @keyframes tgp-bounce {
+    0%,100% { transform: translateY(0); opacity: 0.25; }
+    50%     { transform: translateY(6px); opacity: 0.55; }
+  }
+
+  /* Glow pulsante detrás de PROJECT */
+  @keyframes tgp-glow-pulse {
+    0%,100% { opacity: 0.35; transform: translateX(-50%) scale(1); }
+    50%     { opacity: 0.65; transform: translateX(-50%) scale(1.15); }
+  }
+
+  /* Light leak sweep */
+  @keyframes tgp-lightleak {
+    0%   { transform: translateX(-30vw) skewX(-12deg); opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 0.7; }
+    100% { transform: translateX(130vw) skewX(-12deg); opacity: 0; }
+  }
+
+  #tgp-sticky-scene {
+    animation: tgp-proj-flicker 12s linear infinite;
+    animation-delay: 5s;
+  }
+
+  .tgp-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(12px) scale(1.08);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16,1,0.3,1);
+  }
+  .tgp-char.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+</style>
+
+<!-- ── SECTION: 300vh para un scroll verdaderamente cinematográfico ── -->
+<section
+  id="tgp-cinematic-intro"
+  style="height: 300vh; position: relative; z-index: 0;"
+  aria-label="Apertura cinematográfica"
+>
+  <!-- STICKY: el escenario se ancla mientras scrolleas los 300vh -->
+  <div
+    id="tgp-sticky-scene"
+    style="position: sticky; top: 0; height: 100vh; overflow: hidden;"
+    class="flex items-center justify-center"
+  >
+
+    <!-- ── CAPAS DE FONDO (bottom → top) ────────────────── -->
+
+    <!-- 1. Fondo profundo con parallax -->
+    <div
+      id="tgp-para-bg"
+      class="absolute inset-0 z-0"
+      style="background: radial-gradient(ellipse 100% 80% at 50% 45%, #130f08 0%, #0c0906 45%, #050504 80%, #000 100%); will-change: transform;"
+    ></div>
+
+    <!-- 2. Glow ambiental detrás de PROJECT (activado con PROJECT) -->
+    <div
+      id="tgp-project-halo"
+      class="absolute z-[1] pointer-events-none opacity-0"
+      style="
+        width: 70vw; height: 50vh;
+        bottom: 28%; left: 50%;
+        transform: translateX(-50%);
+        background: radial-gradient(ellipse at 50% 60%, rgba(212,175,55,0.18) 0%, rgba(212,175,55,0.06) 40%, transparent 70%);
+        filter: blur(40px);
+        transition: opacity 2s ease;
+        animation: tgp-glow-pulse 3.5s ease-in-out infinite;
+        animation-play-state: paused;
+      "
+    ></div>
+
+    <!-- 3. Scanlines (líneas horizontales de proyector) -->
+    <div
+      class="absolute inset-0 z-[2] pointer-events-none"
+      style="background: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0,0,0,0.10) 2px, rgba(0,0,0,0.10) 3px);"
+    ></div>
+
+    <!-- 4. Viñeta de borde -->
+    <div
+      class="absolute inset-0 z-[3] pointer-events-none"
+      style="background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 25%, rgba(0,0,0,0.65) 100%);"
+    ></div>
+
+    <!-- 5. Grain canvas (ruido de celuloide) -->
+    <canvas
+      id="tgp-grain"
+      class="absolute inset-0 w-full h-full pointer-events-none z-[4]"
+      style="opacity: 0.20; mix-blend-mode: soft-light;"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- 6. Light leak (luz que cruza el cuadro) -->
+    <div
+      id="tgp-lightleak"
+      class="absolute inset-y-0 z-[5] pointer-events-none"
+      style="
+        width: 180px; left: -180px;
+        background: linear-gradient(90deg, transparent, rgba(255,240,180,0.06) 50%, transparent);
+        filter: blur(18px);
+        opacity: 0;
+        animation: tgp-lightleak 3.5s cubic-bezier(0.4,0,0.2,1) 2.5s 1 forwards;
+      "
+    ></div>
+
+    <!-- ── CONTENIDO CENTRAL ──────────────────────────────── -->
+    <div
+      id="tgp-intro-content"
+      class="relative z-20 flex flex-col items-center text-center px-6 md:px-16"
+    >
+
+      <!-- Label superior — aparece primero, fade -->
+      <div
+        id="intro-label"
+        style="
+          font-family: sans-serif;
+          font-size: 0.43rem;
+          letter-spacing: 0.7em;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.18);
+          margin-bottom: 2.5rem;
+          opacity: 0;
+          transition: opacity 1.4s ease;
+        "
+      >
+        una investigaci&oacute;n sobre la condici&oacute;n humana
+      </div>
+
+      <!-- ① "The Great Puzzle" — typewriter char by char -->
+      <div
+        id="intro-line-1"
+        class="tgp-intro-font"
+        style="
+          font-size: clamp(4rem, 11.5vw, 13rem);
+          color: rgba(255,255,255,0.85);
+          letter-spacing: -0.025em;
+          line-height: 0.88;
+          margin-bottom: 0.08em;
+          min-height: 0.9em;
+        "
+        aria-label="The Great Puzzle"
+      >
+        <!-- chars inyectados por JS -->
+      </div>
+
+      <!-- ② "Project" — SOLO elevación, outlined dorado, más grande -->
+      <div
+        id="intro-line-2"
+        class="tgp-intro-font"
+        style="
+          font-size: clamp(5rem, 15vw, 17rem);
+          letter-spacing: -0.03em;
+          line-height: 0.82;
+          color: #D4AF37;
+          text-shadow: 0 0 0px rgba(212,175,55,0);
+          opacity: 0;
+          transform: translateY(80px) scale(0.88);
+          transition:
+            opacity     1.8s cubic-bezier(0.16,1,0.3,1),
+            transform   2.2s cubic-bezier(0.16,1,0.3,1),
+            text-shadow 2.4s ease;
+        "
+        aria-label="Project"
+      >
+        Project
+      </div>
+
+      <!-- Línea divisora — crece de ancho -->
+      <div
+        id="intro-rule"
+        style="
+          margin-top: 3.5rem;
+          height: 1px;
+          background: rgba(255,255,255,0.08);
+          width: 0;
+          max-width: 340px;
+          opacity: 0;
+          transition: width 1.6s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease;
+        "
+      ></div>
+
+      <!-- Scroll indicator -->
+      <div
+        id="intro-scroll"
+        style="
+          margin-top: 3rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.75rem;
+          opacity: 0;
+          transition: opacity 1.2s ease;
+        "
+      >
+        <span style="font-family: sans-serif; font-size: 0.41rem; letter-spacing: 0.65em; text-transform: uppercase; color: rgba(255,255,255,0.18);">
+          scroll para entrar
+        </span>
+        <svg
+          width="14" height="14" viewBox="0 0 24 24"
+          fill="none" stroke="rgba(255,255,255,0.22)"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+          style="animation: tgp-bounce 2.2s ease-in-out infinite;"
+        >
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </div>
+
+    </div>
+
+    <!-- ── ABERRACIÓN CROMÁTICA (glitch layer) ─────────────── -->
+    <div
+      id="tgp-aberration-layer"
+      class="absolute inset-0 z-[24] pointer-events-none opacity-0"
+      style="mix-blend-mode: screen; transition: opacity 0.08s;"
+    ></div>
+
+    <!-- ── SALIDA: fade a negro ───────────────────────────── -->
+    <div
+      id="tgp-intro-exit"
+      class="absolute inset-0 z-50 pointer-events-none"
+      style="background: #0b0b0b; opacity: 0; transition: opacity 0.15s linear;"
+    ></div>
+
+  </div>
+</section>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// 1. GRAIN ENGINE — celuloide vivo
+// ══════════════════════════════════════════════════════════════
+(function grain() {
+  const c = document.getElementById('tgp-grain') as HTMLCanvasElement;
+  if (!c) return;
+  const ctx = c.getContext('2d')!;
+  let w = 0, h = 0, f = 0;
+  const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  const tick = () => {
+    f++;
+    if (f % 2 === 0) {
+      const id = ctx.createImageData(w, h);
+      const d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = Math.random() > 0.5 ? 255 : 0;
+        d[i] = d[i+1] = d[i+2] = v;
+        d[i+3] = Math.floor(Math.random() * 45);
+      }
+      ctx.putImageData(id, 0, 0);
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+
+// ══════════════════════════════════════════════════════════════
+// 2. CHROMATIC ABERRATION GLITCH
+// ══════════════════════════════════════════════════════════════
+(function aberration() {
+  const line1 = document.getElementById('intro-line-1');
+  const line2 = document.getElementById('intro-line-2');
+  if (!line1 || !line2) return;
+
+  const glitch = () => {
+    const dx = (Math.random() * 4 + 2).toFixed(1);
+    const filter = `drop-shadow(${-dx}px 0 0 rgba(255,0,60,0.35)) drop-shadow(${dx}px 0 0 rgba(0,80,255,0.35))`;
+    // Apply to both title lines
+    [line1, line2].forEach(el => { (el as HTMLElement).style.filter = filter; });
+    setTimeout(() => {
+      [line1, line2].forEach(el => { (el as HTMLElement).style.filter = ''; });
+    }, 100 + Math.random() * 80);
+    // Segunda micro-glitch rápida
+    setTimeout(() => {
+      const dx2 = (Math.random() * 3 + 1).toFixed(1);
+      [line1, line2].forEach(el => { (el as HTMLElement).style.filter = `drop-shadow(${dx2}px 0 0 rgba(255,0,60,0.2))`; });
+      setTimeout(() => { [line1, line2].forEach(el => { (el as HTMLElement).style.filter = ''; }); }, 60);
+    }, 180);
+    // Siguiente ocurrencia aleatoria: 4–10 segundos
+    setTimeout(glitch, 4000 + Math.random() * 6000);
+  };
+  setTimeout(glitch, 5500); // primera vez a los 5.5s
+})();
+
+// ══════════════════════════════════════════════════════════════
+// 3. SECUENCIA DE ANIMACIÓN — time-based al cargar
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  const label      = document.getElementById('intro-label') as HTMLElement;
+  const line1      = document.getElementById('intro-line-1') as HTMLElement;
+  const line2      = document.getElementById('intro-line-2') as HTMLElement;
+  const rule       = document.getElementById('intro-rule') as HTMLElement;
+  const scrollHint = document.getElementById('intro-scroll') as HTMLElement;
+  const halo       = document.getElementById('tgp-project-halo') as HTMLElement;
+
+  if (!label || !line1 || !line2 || !rule || !scrollHint) return;
+
+  // ── Fade label ─────────────────────────────────────────────
+  setTimeout(() => { label.style.opacity = '1'; }, 700);
+
+  // ── Typewriter "The Great Puzzle" ──────────────────────────
+  const TEXT = 'The Great Puzzle';
+  line1.innerHTML = TEXT.split('').map((ch) =>
+    ch === ' '
+      ? `<span class="tgp-char" style="white-space:pre;"> </span>`
+      : `<span class="tgp-char">${ch}</span>`
+  ).join('');
+
+  const chars = line1.querySelectorAll<HTMLElement>('.tgp-char');
+  const CHAR_DELAY = 62; // ms por carácter
+  const START_TYPEWRITER = 1200;
+
+  chars.forEach((ch, i) => {
+    setTimeout(() => { ch.classList.add('visible'); }, START_TYPEWRITER + i * CHAR_DELAY);
+  });
+
+  const typewriterEnd = START_TYPEWRITER + chars.length * CHAR_DELAY;
+
+  // ── PROJECT: elevación ─────────────────────────────────────
+  setTimeout(() => {
+    line2.style.opacity = '1';
+    line2.style.transform = 'translateY(0) scale(1)';
+    line2.style.textShadow = '0 0 60px rgba(212,175,55,0.35), 0 0 180px rgba(212,175,55,0.12)';
+    // Halo de fondo
+    if (halo) {
+      halo.style.opacity = '1';
+      halo.style.animationPlayState = 'running';
+    }
+  }, typewriterEnd + 300);
+
+  // ── Línea divisora ─────────────────────────────────────────
+  setTimeout(() => {
+    rule.style.width = '340px';
+    rule.style.opacity = '1';
+  }, typewriterEnd + 1800);
+
+  // ── Scroll indicator ───────────────────────────────────────
+  setTimeout(() => {
+    scrollHint.style.opacity = '1';
+  }, typewriterEnd + 2600);
+});
+
+// ══════════════════════════════════════════════════════════════
+// 4. PARALLAX + EXIT ON SCROLL
+// ══════════════════════════════════════════════════════════════
+(function scrollEngine() {
+  const section = document.getElementById('tgp-cinematic-intro') as HTMLElement;
+  const bg      = document.getElementById('tgp-para-bg') as HTMLElement;
+  const content = document.getElementById('tgp-intro-content') as HTMLElement;
+  const exitDiv = document.getElementById('tgp-intro-exit') as HTMLElement;
+
+  if (!section || !bg || !content || !exitDiv) return;
+
+  const onScroll = () => {
+    const scrollY  = window.scrollY;
+    const h        = section.offsetHeight; // 300vh en px
+    const progress = Math.min(scrollY / h, 1);
+
+    // Parallax: fondo sube despacio
+    bg.style.transform = `translateY(${scrollY * 0.2}px)`;
+
+    // Contenido: sube y desvanece
+    const fadeOut = Math.max(0, 1 - progress * 3.5);
+    content.style.opacity   = String(fadeOut);
+    content.style.transform = `translateY(${-scrollY * 0.12}px)`;
+
+    // Exit overlay: aparece en el último 20% del recorrido
+    const exitProgress = Math.max(0, (progress - 0.80) / 0.20);
+    exitDiv.style.opacity = String(exitProgress);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>

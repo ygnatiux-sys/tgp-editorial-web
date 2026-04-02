@@ -1,5 +1,5 @@
 ---
-title: "La Estética del Vacío"
+title: "La Estética del 'Vacío'"
 subtitle: "Un estudio sobre el minimalismo y el silencio en el arte moderno."
 date: 2026-03-31
 hero: "/assets/uploads/tgp-img-1.webp"

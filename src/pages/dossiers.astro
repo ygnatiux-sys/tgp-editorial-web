@@ -1,34 +1,24 @@
 ---
-import '../styles/global.css';
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import BackButton from "../components/BackButton.astro";
+import CinematicPageHero from "../components/CinematicPageHero.astro";
 
 const posts = await getCollection("posts");
 ---
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Documentos en profundidad. Análisis extensos sobre cultura, arte y pensamiento contemporáneo." />
-    <title>Dossiers | TGP Project</title>
-  </head>
-  <body class="bg-[#0b0b0b] text-[#eaeaea]">
-    <Navbar />
 
-    <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
+<Layout title="Dossiers | TGP Project" description="Investigaciones profundas y selecciones curatoriales sobre temas específicos.">
+
+    <CinematicPageHero 
+      title="Investigación 'Curaduría'"
+      subtitle="Investigaciones profundas y selecciones curatoriales sobre el tejido de lo contemporáneo."
+      category="Investigación — Curaduría"
+      image="/assets/uploads/tgp-img-9.webp"
+    />
+
+    <main class="pt-24 pb-24 max-w-7xl mx-auto px-6">
 
       <BackButton />
-
-      <header class="mb-24 border-b border-white/5 pb-16">
-        <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Archivo — Documentos</span>
-        <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight mb-8">Dossiers</h1>
-        <p class="font-sans text-lg text-white/40 max-w-xl leading-relaxed font-light">
-          Documentos de largo alcance. Análisis sostenidos sobre cultura, imagen y pensamiento en la era de la saturación.
-        </p>
-      </header>
 
       {posts.length > 0 ? (
         <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5">
@@ -39,7 +29,7 @@ const posts = await getCollection("posts");
                 <img 
                   src={post.data.hero} 
                   alt={post.data.title}
-                  class="w-full h-full object-cover lut-cinema group-hover:scale-[1.04] transition-transform duration-1000 ease-out" 
+                  class="w-full h-full object-cover lut-cinema group-hover:scale-105 transition-transform duration-700 ease-out" 
                 />
               </div>
 
@@ -70,6 +60,5 @@ const posts = await getCollection("posts");
 
     </main>
 
-    <Footer />
-  </body>
-</html>
+</Layout>
+

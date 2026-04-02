@@ -1,7 +1,5 @@
 ---
-import '../../styles/global.css';
-import Navbar from "../../components/Navbar.astro";
-import Footer from "../../components/Footer.astro";
+import Layout from "../../layouts/Layout.astro";
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BackButton from '../../components/BackButton.astro';
@@ -25,15 +23,7 @@ const { serie } = Astro.props as Props;
 const { Content } = await render(serie);
 ---
 
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
-  <meta name="description" content={serie.data.subtitle || serie.data.title} />
-  <title>{serie.data.title} | TGP Project</title>
-</head>
-<body class="bg-[#0b0b0b] text-[#eaeaea] antialiased">
-  <Navbar />
+<Layout title={`${serie.data.title} | TGP Project`} description={serie.data.subtitle || serie.data.title}>
 
   <!-- Botón volver -->
   <div class="max-w-4xl mx-auto px-6 pt-28">
@@ -41,11 +31,13 @@ const { Content } = await render(serie);
   </div>
 
   <!-- Hero de la serie -->
-  <div class="relative h-[60vh] overflow-hidden">
+  <div class="relative h-[60vh] overflow-hidden group">
     <img
       src={serie.data.cover}
       alt={serie.data.title}
-      class="w-full h-full object-cover lut-cinema brightness-[0.45]"
+      transition:name={`series-${serie.id}`}
+      class="w-full h-[120%] object-cover lut-cinema parallax-img brightness-[0.45] group-hover:scale-105 transition-transform duration-700 ease-out"
+      data-parallax-speed="0.12"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/30 to-transparent"></div>
     <div class="absolute bottom-0 left-0 right-0 max-w-4xl mx-auto px-6 pb-16">
@@ -82,9 +74,8 @@ const { Content } = await render(serie);
     </div>
   </article>
 
-  <Footer />
-</body>
-</html>
+</Layout>
+
 
 <style is:global>
   .serie-content p  { margin-bottom: 1.8rem; }

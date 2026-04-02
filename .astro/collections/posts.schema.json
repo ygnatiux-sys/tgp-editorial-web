@@ -27,6 +27,18 @@
             }
           ]
         },
+        "category": {
+          "type": "string",
+          "default": ""
+        },
+        "format": {
+          "type": "string",
+          "default": ""
+        },
+        "media": {
+          "type": "string",
+          "default": ""
+        },
         "hero": {
           "type": "string",
           "default": ""

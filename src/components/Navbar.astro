@@ -8,14 +8,30 @@ const navItems = [
   { name: 'CONTACTO', path: '/contacto' }
 ];
 ---
-<header class="fixed top-0 w-full z-50 bg-[#0b0b0b]/50 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+<header class="fixed top-0 w-full z-50 bg-gradient-to-b from-[#0b0b0b]/90 to-transparent animate-[fadeIn_1.5s_ease-in-out_0.5s_both]">
   <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
-    <a href="/" class="font-serif text-2xl font-bold text-white tracking-[0.02em]">TGP</a>
-    <nav class="hidden md:flex gap-8">
+    <a href="/" class="group flex items-center gap-5 no-underline">
+      <div class="relative w-12 h-12 overflow-hidden rounded-full border border-white/10 transition-all duration-700 ease-out group-hover:scale-110 group-hover:border-white/30">
+        <img
+          src="/assets/uploads/tgp-img-16.webp"
+          alt="Símbolo TGP"
+          class="w-full h-full object-cover opacity-40 group-hover:opacity-90 transition-all duration-700"
+        />
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="font-serif italic text-white/80 text-[1.35rem] tracking-[0.01em] group-hover:text-white transition-colors duration-700 leading-tight">
+          The Great Puzzle Project
+        </span>
+        <span class="font-sans text-[0.42rem] uppercase tracking-[0.5em] text-white/25 mt-0.5">
+          by xavier benítez
+        </span>
+      </div>
+    </a>
+    <nav class="hidden md:flex gap-4">
       {navItems.map(item => (
         <a 
           href={item.path} 
-          class="font-sans text-[0.85rem] font-medium text-white/70 tracking-wider hover:text-white hover:tracking-[0.05em] hover:underline hover:underline-offset-8 transition-all duration-300"
+          class="font-sans text-[0.8rem] font-medium text-white/70 tracking-wider hover:text-white hover:tracking-widest hover:bg-white/5 hover:backdrop-blur-md rounded-sm px-3 py-1.5 transition-all duration-500 ease-out hover-lift btn-glow"
         >
           {item.name}
         </a>

@@ -11,6 +11,23 @@
           "type": "string",
           "default": ""
         },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ],
+          "default": "2026-04-02T21:23:00.886Z"
+        },
         "cover": {
           "type": "string",
           "default": ""

@@ -1,50 +1,39 @@
 ---
-import '../styles/global.css';
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
-import SeriesCard from "../components/SeriesCard.astro";
-import { getCollection } from "astro:content";
-import BackButton from "../components/BackButton.astro";
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EditorialList from '../components/EditorialList.astro';
 
-const seriesCollection = await getCollection("series");
+const series = await getCollection('series');
+
+// Ordenar por fecha descendente
+const sortedSeries = series.sort((a, b) => {
+  const dateA = new Date(a.data.date || 0);
+  const dateB = new Date(b.data.date || 0);
+  return dateB.getTime() - dateA.getTime();
+});
+
+// Función para resaltar la segunda palabra en el título h1
+const highlightPageTitle = (text: string) => {
+  const parts = text.split(' ');
+  if (parts.length < 2) return text;
+  const first = parts[0];
+  const rest = parts.slice(1).join(' ');
+  return `${first} <strong class="text-purple-300/90 font-bold transform hover:scale-110 transition-transform duration-700 inline-block">${rest}</strong>`;
+};
 ---
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Exploraciones en múltiples partes. Narrativas extendidas sobre el mundo visual y el pensamiento contemporáneo." />
-    <title>Series | TGP Project</title>
-  </head>
-  <body class="bg-[#0b0b0b] text-[#eaeaea]">
-    <Navbar />
 
-    <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
+<Layout title="Series | TGP Editorial">
+  <div class="pt-32">
+    <header class="max-w-7xl mx-auto px-6 mb-12">
+      <h1 
+        class="text-6xl md:text-8xl font-serif text-white/90 leading-tight tracking-tighter"
+        set:html={highlightPageTitle("Series Narrativas")}
+      />
+      <p class="mt-8 text-xl text-white/40 font-light max-w-2xl leading-relaxed">
+        Colecciones cronológicas y <span class="text-white/60">archivos visuales</span> que exploran la persistencia de la imagen en el tiempo.
+      </p>
+    </header>
 
-      <header class="mb-24">
-        <BackButton />
-        <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Narrativas — Continuadas</span>
-        <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight mb-8">Series</h1>
-        <p class="font-sans text-lg text-white/40 max-w-lg leading-relaxed font-light">
-          Exploraciones de largo aliento. Cada serie es un viaje sostenido a través de una idea.
-        </p>
-      </header>
-
-      {seriesCollection.length > 0 ? (
-        <div class="space-y-0">
-          {seriesCollection.map(serie => (
-            <SeriesCard series={serie} />
-          ))}
-        </div>
-      ) : (
-        <div class="border border-white/5 py-40 flex flex-col items-center justify-center gap-6">
-          <div class="w-px h-16 bg-white/10"></div>
-          <p class="font-sans text-white/15 uppercase tracking-[0.5em] text-[0.65rem]">Las series se están desarrollando</p>
-        </div>
-      )}
-
-    </main>
-
-    <Footer />
-  </body>
-</html>
+    <EditorialList items={sortedSeries} />
+  </div>
+</Layout>

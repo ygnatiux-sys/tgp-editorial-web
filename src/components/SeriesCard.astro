@@ -1,10 +1,16 @@
 ---
 const { series } = Astro.props;
 ---
-<a href={`/series/${series.slug}`} class="series-card-link group">
+<a href={`/series/${series.slug}`} class="series-card-link group hover-lift">
   <article class="series-card">
-    <div class="series-image">
-      <img src={series.data.cover} alt={series.data.title} class="lut-cinema" />
+    <div class="series-image overflow-hidden">
+      <img 
+        src={series.data.cover} 
+        alt={series.data.title} 
+        transition:name={`series-${series.id}`}
+        class="lut-cinema w-full h-[115%] object-cover parallax-img hover-intense" 
+        data-parallax-speed="0.1"
+      />
       <div class="hover-overlay"></div>
     </div>
     <div class="series-info">
@@ -48,29 +54,34 @@ const { series } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+    transition: all 0.7s ease-out;
+  }
+  
+  .series-card-link:hover .series-image img {
+    transform: scale(1.05);
+    filter: contrast(1.2) brightness(1.1) saturate(1.15);
+  }
+
+  /* Glow de contenedor */
+  .series-card-link:hover .series-image {
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
   
   /* Overlay oscuro para textura premium */
   .hover-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.3);
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
     opacity: 0;
     transition: opacity 0.5s ease;
   }
 
   /* Filtro Cinematográfico Integrado */
   .lut-cinema {
-    filter: contrast(1.1) saturate(1.05) brightness(0.95);
+    filter: contrast(1.15) saturate(1.1) brightness(0.9);
   }
 
   /* Física de Interacción Completa */
-  .series-card-link:hover .series-image img {
-    transform: scale(1.03);
-    filter: contrast(1.2) saturate(1.1);
-  }
-  
   .series-card-link:hover .hover-overlay {
     opacity: 1;
   }
@@ -88,11 +99,13 @@ const { series } = Astro.props;
   }
   
   .serif {
-    font-family: 'Cormorant', serif;
     font-size: 2.5rem;
     margin-bottom: 1rem;
     line-height: 1.1;
-    color: white;
+  }
+
+  .series-card-link:hover .serif {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
   }
   
   .sans {

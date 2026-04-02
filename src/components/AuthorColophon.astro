@@ -1,0 +1,144 @@
+---
+// AuthorColophon.astro
+// Colofón indie + sección de diálogo — estilo 2026
+---
+
+<section class="max-w-[65ch] mx-auto px-6 mt-24 mb-6">
+
+  <!-- ── SEPARADOR DE ENTRADA ───────────────────────── -->
+  <div class="flex items-center gap-5 mb-14">
+    <div class="flex-1 h-px bg-white/5"></div>
+    <span class="font-sans text-[0.48rem] uppercase tracking-[0.55em] text-white/20 shrink-0">
+      redactor
+    </span>
+    <div class="w-8 h-px bg-white/5"></div>
+  </div>
+
+  <!-- ── AUTOR → RIGHT-ALIGNED ─────────────────────── -->
+  <div class="flex justify-start mb-20">
+    <div class="flex items-center gap-8 sm:gap-10">
+
+      <!-- Foto primero, texto a la derecha -->
+      <!-- Foto -->
+      <div class="shrink-0 relative group">
+        <div class="absolute -inset-1.5 rounded-[2rem_0.75rem_2rem_0.75rem] bg-gradient-to-br from-white/8 via-transparent to-white/4 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="relative w-[92px] h-[92px] sm:w-[108px] sm:h-[108px] overflow-hidden rounded-[2rem_0.75rem_2rem_0.75rem] border border-white/10 group-hover:border-white/25 transition-all duration-500">
+          <img
+            src="/assets/uploads/tgp-img-25.webp"
+            alt="Xavier Benítez — The Great Puzzle Project"
+            class="w-full h-full object-cover object-top grayscale-[35%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="flex flex-col gap-2.5">
+        <p class="font-serif italic text-white/75 text-[1.15rem] leading-none tracking-tight">
+          Xavier Ben&iacute;tez
+        </p>
+        <p class="font-sans text-[0.5rem] uppercase tracking-[0.45em] text-white/25 leading-relaxed">
+          The Great Puzzle Project<br/>
+          <span class="text-white/15">Investigaci&oacute;n cultural &bull; Burzaco, BA</span>
+        </p>
+        <p class="font-sans text-[0.67rem] italic text-white/35 leading-relaxed max-w-[30ch] mt-0.5">
+          &ldquo;Escribo desde el borde. Donde el lenguaje no alcanza, empieza el ensayo.&rdquo;
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECCIÓN DE DIÁLOGO ─────────────────────────── -->
+  <div class="border-t border-white/5 pt-14">
+
+    <!-- Header del diálogo -->
+    <div class="flex items-center gap-5 mb-10">
+      <span class="font-sans text-[0.48rem] uppercase tracking-[0.55em] text-white/20 shrink-0">
+        di&aacute;logo
+      </span>
+      <div class="flex-1 h-px bg-white/5"></div>
+      <span class="font-sans text-[0.48rem] uppercase tracking-[0.4em] text-white/12">
+        suscriptores &bull; lectores &bull; pares
+      </span>
+    </div>
+
+    <!-- Comentarios existentes (placeholder ilustrativo) -->
+    <div class="space-y-8 mb-14">
+
+      <!-- Comentario ejemplo -->
+      <div class="group flex gap-5 items-start">
+        <div class="shrink-0 w-7 h-7 rounded-[0.8rem_0.25rem_0.8rem_0.25rem] bg-white/5 border border-white/8 flex items-center justify-center overflow-hidden">
+          <span class="font-serif italic text-white/30 text-[0.6rem]">L</span>
+        </div>
+        <div class="flex-1 bg-white/[0.02] border border-white/5 rounded-sm px-5 py-4 group-hover:border-white/10 transition-all duration-500">
+          <div class="flex items-baseline gap-3 mb-2">
+            <span class="font-sans text-[0.55rem] uppercase tracking-[0.35em] text-white/35">Lector an&oacute;nimo</span>
+            <span class="font-sans text-[0.45rem] tracking-[0.2em] text-white/15">— hace 2 d&iacute;as</span>
+          </div>
+          <p class="font-sans text-[0.75rem] italic text-white/40 leading-relaxed">
+            &ldquo;Cada pieza del puzzle que described termina por revelar el contorno de algo que no tiene nombre.&rdquo;
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Formulario de diálogo -->
+    <form class="space-y-5" onsubmit="return false;">
+
+      <!-- Fila nombre + rol -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+          <label class="font-sans text-[0.45rem] uppercase tracking-[0.5em] text-white/20">
+            nombre
+          </label>
+          <input
+            type="text"
+            placeholder="tu nombre o alias"
+            class="w-full bg-transparent border-b border-white/10 py-2.5 font-sans text-[0.75rem] text-white/60 placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-colors duration-300 caret-white/40"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-sans text-[0.45rem] uppercase tracking-[0.5em] text-white/20">
+            rol
+          </label>
+          <input
+            type="text"
+            placeholder="lector, blogger, par..."
+            class="w-full bg-transparent border-b border-white/10 py-2.5 font-sans text-[0.75rem] text-white/60 placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-colors duration-300 caret-white/40"
+          />
+        </div>
+      </div>
+
+      <!-- Mensaje -->
+      <div class="flex flex-col gap-2">
+        <label class="font-sans text-[0.45rem] uppercase tracking-[0.5em] text-white/20">
+          tu di&aacute;logo
+        </label>
+        <textarea
+          rows="4"
+          placeholder="¿qué encontraste en este ensayo? ¿qué faltó decir?"
+          class="w-full bg-white/[0.02] border border-white/8 rounded-sm px-5 py-4 font-sans text-[0.75rem] text-white/60 placeholder:text-white/20 focus:outline-none focus:border-white/20 transition-all duration-300 resize-none leading-relaxed caret-white/40 hover:bg-white/[0.03]"
+        ></textarea>
+      </div>
+
+      <!-- Fila inferior: aviso + botón -->
+      <div class="flex items-center justify-between pt-1">
+        <p class="font-sans text-[0.42rem] uppercase tracking-[0.4em] text-white/15 max-w-[28ch] leading-relaxed">
+          moderado por el redactor &bull; sin algoritmo
+        </p>
+        <button
+          type="submit"
+          class="group relative font-sans text-[0.55rem] uppercase tracking-[0.5em] text-white/40 border border-white/10 px-6 py-3 rounded-sm hover:text-white hover:border-white/30 hover:bg-white/[0.04] backdrop-blur-sm transition-all duration-500 ease-out overflow-hidden"
+        >
+          <!-- Shimmer en hover -->
+          <span class="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 ease-out"></span>
+          <span class="relative">enviar</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</section>

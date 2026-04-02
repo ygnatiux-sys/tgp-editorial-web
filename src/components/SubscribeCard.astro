@@ -1,0 +1,85 @@
+---
+// SubscribeCard.astro
+// Newsletter horizontal card — estilo TGP 2026
+// Foto aleatoria del pool de assets en cada artículo
+
+// Pool de imágenes propias (excluye la 25 = autor)
+const pool = [
+  1,2,3,4,5,6,7,8,9,10,
+  11,12,13,14,15,16,17,18,19,20,
+  21,22,23,24,26,27,28,29,30,
+  31,32,33,34,35,36,37,38,39,40,
+  41,42,43,44,45,46,47,48,49,50,
+  51,52,53,54,55,56,57,58,59,
+];
+
+const randomIndex = Math.floor(Math.random() * pool.length);
+const randomPhoto = `/assets/uploads/tgp-img-${pool[randomIndex]}.webp`;
+---
+
+<div class="max-w-[65ch] mx-auto px-6 my-20">
+
+  <!-- Card horizontal -->
+  <div class="group relative flex flex-col sm:flex-row overflow-hidden border border-white/8 bg-white/[0.02] hover:bg-white/[0.035] hover:border-white/15 transition-all duration-700 ease-out rounded-sm">
+
+    <!-- Foto lateral izquierda -->
+    <div class="relative shrink-0 w-full sm:w-[200px] h-[160px] sm:h-auto overflow-hidden">
+      <img
+        src={randomPhoto}
+        alt="The Great Puzzle Project"
+        class="w-full h-full object-cover lut-cinema opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700 ease-out"
+      />
+      <!-- velo lateral derecho para fundir con el texto -->
+      <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0b0b0b] hidden sm:block"></div>
+      <!-- velo inferior en mobile -->
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0b0b0b] sm:hidden"></div>
+      <!-- Etiqueta flotante -->
+      <span class="absolute top-3 left-3 font-sans text-[0.42rem] uppercase tracking-[0.5em] text-white/30 bg-black/40 backdrop-blur-sm px-2 py-1 rounded-sm">
+        puzzle
+      </span>
+    </div>
+
+    <!-- Contenido derecho -->
+    <div class="flex flex-col justify-center gap-5 px-7 py-8 sm:py-10 flex-1">
+
+      <!-- Tagline -->
+      <div>
+        <p class="font-serif italic text-white/60 text-[1.05rem] leading-snug mb-1">
+          Recibe una nueva pieza de Puzzle.
+        </p>
+        <p class="font-sans text-[0.55rem] uppercase tracking-[0.45em] text-white/20 leading-relaxed">
+          sin algoritmo &bull; sin ruido &bull; solo escritura
+        </p>
+      </div>
+
+      <!-- Formulario inline -->
+      <form
+        class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center"
+        onsubmit="return false;"
+      >
+        <input
+          type="email"
+          required
+          placeholder="tu@correo.com"
+          class="flex-1 bg-transparent border-b border-white/15 py-2.5 font-sans text-[0.75rem] text-white/60 placeholder:text-white/20 focus:outline-none focus:border-white/35 transition-colors duration-300 caret-white/40 min-w-0"
+        />
+
+        <!-- CTA button — color global dorado, bold, soft elevation -->
+        <button
+          type="submit"
+          class="group/btn relative font-sans text-[0.55rem] font-bold uppercase tracking-[0.5em] text-[#D4AF37] border border-[#D4AF37]/30 px-6 py-3 rounded-sm overflow-hidden transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#D4AF37]/70 hover:drop-shadow-[0_4px_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/5 shrink-0"
+        >
+          <!-- shimmer dorado -->
+          <span class="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full bg-gradient-to-r from-transparent via-[#D4AF37]/10 to-transparent transition-transform duration-700 ease-out"></span>
+          <span class="relative">suscribirme</span>
+        </button>
+      </form>
+
+      <!-- Nota de privacidad -->
+      <p class="font-sans text-[0.42rem] uppercase tracking-[0.4em] text-white/15 leading-relaxed">
+        sin spam &bull; un correo cuando hay algo que valga la pena
+      </p>
+    </div>
+
+  </div>
+</div>

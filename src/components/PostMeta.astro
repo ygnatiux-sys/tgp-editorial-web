@@ -1,0 +1,143 @@
+---
+interface Props {
+  category?: string;
+  format?: string;
+  media?: string;
+  size?: 'sm' | 'md';
+}
+
+const { category, format, media, size = 'sm' } = Astro.props;
+
+const hasMeta       = !!(category || format || media);
+const trackingClass = size === 'md' ? 'tracking-[0.5em]' : 'tracking-[0.4em]';
+const sizeClass     = size === 'md' ? 'text-[0.65rem]'   : 'text-[0.55rem]';
+
+// Construir el label de categoría/formato
+const labelParts: string[] = [];
+if (format)   labelParts.push(format);
+if (category) labelParts.push(category);
+const label = labelParts.join(' / ');
+---
+
+{hasMeta && (
+  <div class="flex items-center gap-4 flex-wrap">
+    {/* Badge de categoría/formato — efecto CRT glitch */}
+    {label && (
+      <span
+        class:list={[
+          'crt-text font-sans italic lowercase leading-loose text-white/40',
+          trackingClass,
+          sizeClass,
+        ]}
+      >
+        {label}
+      </span>
+    )}
+
+    {/* Icono de media — breath-fade + dorado en hover */}
+    {media && (
+      <span class="media-icon flex items-center gap-1.5" title={media}>
+        {media === 'Audio' && (
+          <!-- Micrófono moderno + ondas acústicas -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16" height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-label="Audio"
+          >
+            <!-- cuerpo del micrófono -->
+            <rect x="9" y="2" width="6" height="11" rx="3"/>
+            <!-- cable base -->
+            <path d="M5 10a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="17" x2="12" y2="22"/>
+            <line x1="9"  y1="22" x2="15" y2="22"/>
+            <!-- ondas acústicas derecha -->
+            <path d="M18.5 8.5 a2.5 2.5 0 0 1 0 3.5" opacity="0.6"/>
+            <path d="M20.5 6.5 a5.5 5.5 0 0 1 0 7.5"  opacity="0.35"/>
+            <!-- ondas acústicas izquierda -->
+            <path d="M5.5 8.5  a2.5 2.5 0 0 0 0 3.5" opacity="0.6"/>
+            <path d="M3.5  6.5  a5.5 5.5 0 0 0 0 7.5" opacity="0.35"/>
+          </svg>
+        )}
+
+        {media === 'PDF' && (
+          <!-- Documento geométrico con líneas -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14" height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-label="PDF"
+          >
+            <!-- silueta del documento con fold -->
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <!-- líneas de contenido -->
+            <line x1="8"  y1="13" x2="16" y2="13"/>
+            <line x1="8"  y1="17" x2="16" y2="17"/>
+            <line x1="8"  y1="9"  x2="10" y2="9"/>
+            <!-- etiqueta PDF pequeña -->
+            <text
+              x="7" y="20"
+              font-family="monospace"
+              font-size="3.5"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.7"
+            >PDF</text>
+          </svg>
+        )}
+
+        {media === 'Video' && (
+          <!-- Ojo cinemático -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18" height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-label="Video"
+          >
+            <!-- silueta del ojo -->
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+            <!-- pupila -->
+            <circle cx="12" cy="12" r="3"/>
+            <!-- iris interior -->
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" opacity="0.4" stroke="none"/>
+          </svg>
+        )}
+
+        {media === 'Text' && (
+          <!-- Tipografía / ondas de texto -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16" height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-label="Text"
+          >
+            <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9"  y1="20" x2="15" y2="20"/>
+            <line x1="12" y1="4"  x2="12" y2="20"/>
+          </svg>
+        )}
+      </span>
+    )}
+  </div>
+)}

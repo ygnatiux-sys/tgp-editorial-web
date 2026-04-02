@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostMeta from './PostMeta.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+
+// Función para resaltar palabras entre comillas simples
+const highlightTitle = (title: string) => {
+  const parts = title.split(/'(.*?)'/g);
+  return parts.map((part, index) => {
+    if (index % 2 === 1) {
+      return `<strong class="text-purple-300/90 font-bold inline-block transform hover:scale-105 transition-transform duration-500">${part}</strong>`;
+    }
+    return part;
+  }).join('');
+};
+---
+
+<section class="w-full py-32 bg-[#0b0b0b]/80 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 mb-16 flex items-end justify-between gap-8">
+    <div class="max-w-xl">
+       <span class="text-[0.6rem] uppercase tracking-[0.6em] text-white/30 block mb-4 ml-1">EXPLORACIÓN CONTINUA</span>
+       <h2 class="text-4xl md:text-6xl font-serif text-white tracking-tighter leading-tight italic">
+         La <span class="text-purple-300/80">Tira</span> de Película
+       </h2>
+    </div>
+    
+    <div class="hidden md:flex items-center gap-4 text-white/20 select-none">
+      <span class="text-xs uppercase tracking-widest">DRAG PARA NAVEGAR</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg>
+    </div>
+  </div>
+
+  <!-- Carousel Container -->
+  <div class="carousel-track flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-8 px-[5vw] md:px-[calc(50vw-640px+24px)] group/carousel">
+    {posts.map((post, index) => (
+      <a 
+        href={`/posts/${post.slug || post.id}`}
+        class="flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[35vw] snap-center group/card"
+      >
+        <div class="relative aspect-video rounded-xl overflow-hidden vignette-cinema border border-white/5 transition-all duration-700 hover:border-purple-500/20 shadow-2xl">
+          <img 
+              src={post.data.hero}
+            alt={post.data.title}
+            class="w-full h-full object-cover opacity-60 group-hover/card:scale-110 group-hover/card:opacity-90 transition-all duration-1000 grayscale group-hover/card:grayscale-0"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-transparent opacity-80 group-hover/card:opacity-40 transition-opacity duration-700"></div>
+          
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <h4 
+              class="text-xl md:text-2xl font-serif text-white leading-snug transform group-hover/card:translate-y-[-8px] transition-transform duration-700"
+              set:html={highlightTitle(post.data.title)}
+            />
+            <div class="flex items-center gap-4 mt-6 opacity-0 group-hover/card:opacity-100 transition-all duration-700 delay-100">
+               <PostMeta
+                 category={post.data.category || undefined}
+                 format={post.data.format || undefined}
+                 media={post.data.media || undefined}
+               />
+               <div class="h-px w-8 bg-purple-400/40 ml-2"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    ))}
+    
+    <!-- Virtual Padding End -->
+    <div class="flex-shrink-0 w-[5vw] md:w-[calc(50vw-640px+24px)]"></div>
+  </div>
+</section>
+
+<style>
+  .carousel-track {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+</style>

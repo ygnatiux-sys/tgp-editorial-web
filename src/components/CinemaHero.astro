@@ -1,12 +1,12 @@
 ---
 const { post } = Astro.props;
 ---
-<section class="relative h-[85vh] w-full overflow-hidden flex items-end">
+<section class="relative h-[85vh] w-full overflow-hidden flex items-end group">
   <div class="absolute inset-0 z-0">
     <img 
       src={post.data.hero} 
       alt={post.data.title} 
-      class="w-full h-full object-cover filter contrast-[1.1] brightness-[0.6] saturate-[1.1]"
+      class="w-full h-full object-cover filter contrast-[1.1] brightness-[0.6] saturate-[1.1] group-hover:scale-105 transition-transform duration-700 ease-out"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-black/20"></div>
   </div>
@@ -24,7 +24,7 @@ const { post } = Astro.props;
       </p>
       <a 
         href={`/posts/${post.slug}`} 
-        class="inline-block px-12 py-5 border border-white/20 text-white text-[0.75rem] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-700 ease-out font-medium"
+        class="cta-cinematic inline-block px-12 py-5 text-[0.75rem] uppercase tracking-[0.3em] font-medium"
       >
         Explorar el Cuaderno
       </a>

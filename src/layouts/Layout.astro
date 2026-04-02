@@ -1,0 +1,99 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "TGP Project | Editorial" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<ViewTransitions /> 
+	</head>
+	<body class="bg-[#0b0b0b] text-[#eaeaea] selection:bg-white/10 selection:text-white overflow-x-hidden">
+		<Navbar />
+		<slot /> 
+		<Footer />
+
+		<style is:global>
+			::view-transition-old(root),
+			::view-transition-new(root) {
+				/* Duración de 0.8 segundos para un efecto de 'sueño' o memoria */
+				animation-duration: 0.8s;
+				animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+			}
+		</style>
+
+		<script>
+			import Lenis from '@studio-freight/lenis'
+			import { gsap } from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			gsap.registerPlugin(ScrollTrigger);
+
+			let lenis: Lenis | null = null;
+
+			function initPhysics() {
+				if (lenis) lenis.destroy();
+				
+				lenis = new Lenis({
+					duration: 1.2,
+					easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+					smoothWheel: true,
+				});
+
+				lenis.on('scroll', ScrollTrigger.update);
+
+				gsap.ticker.add((time) => {
+					lenis?.raf(time * 1000);
+				});
+
+				gsap.ticker.lagSmoothing(0);
+
+				function raf(time: number) {
+					lenis?.raf(time);
+					requestAnimationFrame(raf);
+				}
+				requestAnimationFrame(raf);
+
+				// Parallax Physics
+				const parallaxImages = document.querySelectorAll('.parallax-img');
+				parallaxImages.forEach((img) => {
+					const speed = parseFloat(img.getAttribute('data-parallax-speed') || '0.15');
+					gsap.to(img, {
+						y: (index, target) => (target as HTMLElement).offsetHeight * speed,
+						ease: "none",
+						scrollTrigger: {
+							trigger: img.parentElement || img,
+							start: "top bottom",
+							end: "bottom top",
+							scrub: true,
+						}
+					});
+				});
+			}
+
+			// Initial Load
+			initPhysics();
+
+			// Handle Astro Transitions
+			document.addEventListener('astro:after-swap', () => {
+				initPhysics();
+				ScrollTrigger.refresh();
+			});
+		</script>
+	</body>
+</html>
