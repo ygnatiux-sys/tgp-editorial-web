@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import SeriesCard from "../components/SeriesCard.astro";
+import { getCollection } from "astro:content";
+
+const seriesCollection = await getCollection("series");
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Exploraciones en múltiples partes. Narrativas extendidas sobre el mundo visual y el pensamiento contemporáneo." />
+    <title>Series | TGP Project</title>
+  </head>
+  <body class="bg-[#0b0b0b] text-[#eaeaea]">
+    <Navbar />
+
+    <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
+
+      <header class="mb-24">
+        <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Narrativas — Continuadas</span>
+        <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight mb-8">Series</h1>
+        <p class="font-sans text-lg text-white/40 max-w-lg leading-relaxed font-light">
+          Exploraciones de largo aliento. Cada serie es un viaje sostenido a través de una idea.
+        </p>
+      </header>
+
+      {seriesCollection.length > 0 ? (
+        <div class="space-y-0">
+          {seriesCollection.map(serie => (
+            <SeriesCard series={serie} />
+          ))}
+        </div>
+      ) : (
+        <div class="border border-white/5 py-40 flex flex-col items-center justify-center gap-6">
+          <div class="w-px h-16 bg-white/10"></div>
+          <p class="font-sans text-white/15 uppercase tracking-[0.5em] text-[0.65rem]">Las series se están desarrollando</p>
+        </div>
+      )}
+
+    </main>
+
+    <Footer />
+  </body>
+</html>

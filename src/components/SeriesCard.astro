@@ -1,0 +1,104 @@
+---
+const { series } = Astro.props;
+---
+<a href={`/series/${series.slug}`} class="series-card-link group">
+  <article class="series-card">
+    <div class="series-image">
+      <img src={series.data.cover} alt={series.data.title} class="lut-cinema" />
+      <div class="hover-overlay"></div>
+    </div>
+    <div class="series-info">
+      <span class="part-count">{series.data.parts} PARTES</span>
+      <h2 class="serif">{series.data.title}</h2>
+      <p class="sans">{series.data.subtitle}</p>
+    </div>
+  </article>
+</a>
+
+<style>
+  .series-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    margin-bottom: 4rem;
+  }
+  
+  .series-card {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-first: Apilado vertical */
+    gap: 2rem;
+    align-items: center;
+  }
+  
+  @media (min-width: 768px) {
+    .series-card {
+      grid-template-columns: 1fr 1fr; /* Desktop: Diseño horizontal */
+      gap: 3rem;
+    }
+  }
+
+  .series-image {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 2px;
+    position: relative; /* Clave para anclar el overlay */
+  }
+  
+  .series-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+  }
+  
+  /* Overlay oscuro para textura premium */
+  .hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  /* Filtro Cinematográfico Integrado */
+  .lut-cinema {
+    filter: contrast(1.1) saturate(1.05) brightness(0.95);
+  }
+
+  /* Física de Interacción Completa */
+  .series-card-link:hover .series-image img {
+    transform: scale(1.03);
+    filter: contrast(1.2) saturate(1.1);
+  }
+  
+  .series-card-link:hover .hover-overlay {
+    opacity: 1;
+  }
+
+  /* Candados tipográficos estrictos */
+  .part-count {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+    display: block;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    color: #eaeaea;
+  }
+  
+  .serif {
+    font-family: 'Cormorant', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    color: white;
+  }
+  
+  .sans {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    opacity: 0.7;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+</style>

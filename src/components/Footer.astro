@@ -1,0 +1,78 @@
+---
+const year = new Date().getFullYear();
+const sections = ['Ensayos', 'Series', 'Archivo', 'Contacto'];
+---
+<footer class="editorial-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="brand">
+        <h2 class="serif">TGP Project</h2>
+        <p class="tagline">Exploración de la condición humana.</p>
+      </div>
+      
+      <div class="footer-nav">
+        <div class="nav-column">
+          {sections.map(item => (
+            <a href={`/${item.toLowerCase()}`} class="nav-link">{item}</a>
+          ))}
+        </div>
+        <div class="social-links">
+          {['IG', 'X', 'YT'].map(net => (
+            <a href="#" class="social-link">{net}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="copyright">&copy; {year} TGP. Silencio visual.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .editorial-footer {
+    background: #0a0a0a;
+    padding: 6rem 5% 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .footer-container { max-width: 1280px; margin: 0 auto; }
+  .footer-top { display: flex; flex-direction: column; gap: 3rem; margin-bottom: 4rem; }
+  @media (min-width: 768px) { .footer-top { flex-direction: row; justify-content: space-between; } }
+  
+  .brand .serif { 
+    font-family: 'Cormorant', serif; 
+    font-size: 1.5rem; 
+    color: white; 
+    letter-spacing: 0.05em; 
+    margin: 0;
+  }
+  .tagline { color: rgba(255,255,255,0.4); font-size: 0.85rem; font-style: italic; margin-top: 0.5rem; }
+  
+  .footer-nav { display: flex; gap: 4rem; }
+  .nav-column { display: flex; flex-direction: column; gap: 1rem; }
+  .nav-link { 
+    text-transform: uppercase; 
+    font-size: 0.75rem; 
+    letter-spacing: 0.2em; 
+    color: rgba(255,255,255,0.5); 
+    text-decoration: none; 
+    transition: color 0.3s;
+  }
+  .nav-link:hover { color: white; }
+  
+  .social-links { display: flex; gap: 1.5rem; font-size: 0.8rem; letter-spacing: 0.2em; }
+  .social-link { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+  .social-link:hover { color: white; }
+  
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); pt: 2rem; text-align: center; }
+  .copyright { 
+    font-size: 10px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.3em; 
+    color: rgba(255,255,255,0.2); 
+    padding-top: 2rem;
+  }
+</style>

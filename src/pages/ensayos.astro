@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+const posts = await getCollection("posts");
+const ensayos = posts.filter((p: CollectionEntry<'posts'>) => !p.data.featured);
+const featured = posts.find((p: CollectionEntry<'posts'>) => p.data.featured);
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Ensayos sobre la condición humana, el diseño y la cultura visual contemporánea." />
+    <title>Ensayos | TGP Project</title>
+  </head>
+  <body class="bg-[#0b0b0b] text-[#eaeaea]">
+    <Navbar />
+
+    <main class="pt-40 pb-24">
+
+      <div class="max-w-7xl mx-auto px-6 mb-20">
+        <span class="text-[0.65rem] uppercase tracking-[0.5em] text-white/30 block mb-6">Pensamiento — Reflexión</span>
+        <h1 class="font-serif text-6xl md:text-9xl text-white leading-[0.95] tracking-tight">Ensayos</h1>
+      </div>
+
+      {featured && (
+        <a href={`/posts/${featured.slug}`} class="featured-essay group block mb-20">
+          <div class="relative h-[55vh] overflow-hidden">
+            <img
+              src={featured.data.hero}
+              alt={featured.data.title}
+              class="w-full h-full object-cover filter contrast-[1.05] brightness-[0.5] group-hover:scale-[1.02] transition-transform duration-1000 ease-out"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b0b0b] via-[#0b0b0b]/60 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center">
+              <div class="max-w-7xl mx-auto px-6 max-w-2xl">
+                <span class="text-[0.65rem] uppercase tracking-[0.4em] text-white/40 block mb-6">Ensayo destacado</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-white leading-tight mb-6 italic">{featured.data.title}</h2>
+                {featured.data.subtitle && (
+                  <p class="font-sans text-base text-white/50 font-light leading-relaxed">{featured.data.subtitle}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </a>
+      )}
+
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="border-t border-white/5 pt-16 space-y-0">
+          {ensayos.map((post: CollectionEntry<'posts'>, i: number) => (
+            <a href={`/posts/${post.slug}`} class="essay-row group flex items-baseline justify-between py-8 border-b border-white/[0.04] hover:border-white/10 transition-colors duration-300">
+              <div class="flex items-baseline gap-10">
+                <span class="font-sans text-[0.6rem] text-white/20 w-8 shrink-0">0{i + 1}</span>
+                <div>
+                  <h2 class="font-serif text-2xl md:text-3xl text-white/80 group-hover:text-white transition-colors duration-300 leading-snug">{post.data.title}</h2>
+                  {post.data.subtitle && (
+                    <p class="font-sans text-sm text-white/30 mt-2 font-light hidden md:block">{post.data.subtitle}</p>
+                  )}
+                </div>
+              </div>
+              <span class="font-sans text-[0.65rem] text-white/20 tracking-widest uppercase shrink-0 ml-8 group-hover:text-white/40 transition-colors">
+                {post.data.date.toLocaleDateString('es-ES', { month: 'short', year: 'numeric' })}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>

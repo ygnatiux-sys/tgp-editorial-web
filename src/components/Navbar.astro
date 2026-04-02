@@ -1,0 +1,25 @@
+---
+const navItems = [
+  { name: 'INICIO', path: '/' },
+  { name: 'DOSSIERS', path: '/dossiers' },
+  { name: 'ENSAYOS', path: '/ensayos' },
+  { name: 'SERIES', path: '/series' },
+  { name: 'AUTOR', path: '/autor' },
+  { name: 'CONTACTO', path: '/contacto' }
+];
+---
+<header class="fixed top-0 w-full z-50 bg-[#0b0b0b]/50 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+    <a href="/" class="font-serif text-2xl font-bold text-white tracking-[0.02em]">TGP</a>
+    <nav class="hidden md:flex gap-8">
+      {navItems.map(item => (
+        <a 
+          href={item.path} 
+          class="font-sans text-[0.85rem] font-medium text-white/70 tracking-wider hover:text-white hover:tracking-[0.05em] hover:underline hover:underline-offset-8 transition-all duration-300"
+        >
+          {item.name}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

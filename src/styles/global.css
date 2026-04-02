@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #0b0b0b;
+  --text-color: #eaeaea;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tipografía de sistema como fallback */
+.font-serif, .serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-sans, .sans {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.lut-cinema {
+  filter: contrast(1.1) saturate(1.05) brightness(0.95);
+}

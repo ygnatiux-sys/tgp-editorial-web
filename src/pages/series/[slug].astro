@@ -1,0 +1,93 @@
+---
+import '../../styles/global.css';
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const seriesCollection = await getCollection('series');
+  return seriesCollection.map((serie: CollectionEntry<'series'>) => {
+    const slug = serie.id.replace(/\.md$/, '');
+    return {
+      params: { slug },
+      props: { serie },
+    };
+  });
+}
+
+interface Props {
+  serie: CollectionEntry<'series'>;
+}
+
+const { serie } = Astro.props as Props;
+const { Content } = await render(serie);
+---
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="description" content={serie.data.subtitle || serie.data.title} />
+  <title>{serie.data.title} | TGP Project</title>
+</head>
+<body class="bg-[#0b0b0b] text-[#eaeaea] antialiased">
+  <Navbar />
+
+  <!-- Hero de la serie -->
+  <div class="relative h-[60vh] overflow-hidden">
+    <img
+      src={serie.data.cover}
+      alt={serie.data.title}
+      class="w-full h-full object-cover lut-cinema brightness-[0.45]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/30 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 max-w-4xl mx-auto px-6 pb-16">
+      <span class="font-sans text-[0.6rem] uppercase tracking-[0.5em] text-white/40 block mb-4">
+        Serie · {serie.data.parts} partes
+      </span>
+      <h1 class="font-serif text-5xl md:text-7xl text-white leading-[1.05] tracking-tight mb-6 italic">
+        {serie.data.title}
+      </h1>
+      {serie.data.subtitle && (
+        <p class="font-sans text-lg text-white/50 font-light max-w-2xl leading-relaxed">
+          {serie.data.subtitle}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <!-- Cuerpo de la serie -->
+  <article class="max-w-[65ch] mx-auto px-6 py-24">
+    <div class="font-sans text-lg leading-loose text-white/70 space-y-6 serie-content">
+      <Content />
+    </div>
+
+    <div class="mt-20 pt-10 border-t border-white/5 flex items-center justify-between">
+      <a
+        href="/series"
+        class="font-sans text-[0.65rem] uppercase tracking-[0.4em] text-white/25 hover:text-white/60 transition-colors"
+      >
+        ← Todas las series
+      </a>
+      <span class="font-sans text-[0.55rem] uppercase tracking-[0.3em] text-white/15">
+        {serie.data.parts} PARTES
+      </span>
+    </div>
+  </article>
+
+  <Footer />
+</body>
+</html>
+
+<style is:global>
+  .serie-content p  { margin-bottom: 1.8rem; }
+  .serie-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin: 3.5rem 0 1.5rem;
+    color: white;
+    font-style: italic;
+  }
+  .serie-content strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+</style>

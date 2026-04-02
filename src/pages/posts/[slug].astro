@@ -1,0 +1,114 @@
+---
+import '../../styles/global.css';
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post: CollectionEntry<'posts'>) => {
+    // post.id en Astro v5 = "about-xavier-benitez.md"
+    // Stripear extensión para que la URL sea /posts/about-xavier-benitez/
+    const slug = post.id.replace(/\.md$/, '');
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props as Props;
+const { Content } = await render(post);
+---
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{post.data.title} | TGP Project</title>
+</head>
+<body class="bg-[#0b0b0b] text-[#eaeaea] antialiased selection:bg-white/10 selection:text-white">
+  <Navbar />
+  
+  <article class="pt-32 pb-24">
+    <header class="max-w-4xl mx-auto px-6 mb-16 text-center">
+      <span class="font-sans text-[10px] tracking-[0.3em] text-white/30 uppercase mb-6 block">
+        {post.data.tags?.[0] || 'Ensayo'} {post.data.date && `— ${post.data.date.toLocaleDateString('es-ES')}`}
+      </span>
+      <h1 class="font-serif text-5xl md:text-7xl mb-10 leading-[1.1] text-white italic">
+        {post.data.title}
+      </h1>
+      {post.data.subtitle && (
+        <p class="font-sans text-xl md:text-2xl text-white/50 max-w-2xl mx-auto leading-relaxed italic font-light">
+          {post.data.subtitle}
+        </p>
+      )}
+    </header>
+
+    {post.data.hero && post.data.hero !== '' && (
+      <div class="w-full h-[65vh] md:h-[80vh] mb-20 overflow-hidden border-y border-white/5">
+        <img src={post.data.hero} alt={post.data.title} class="lut-cinema w-full h-full object-cover" />
+      </div>
+    )}
+
+    <div class="max-w-[65ch] mx-auto px-6">
+       
+       <div class="font-sans text-lg md:text-xl leading-loose text-white/80 mb-16 prose-custom">
+          <Content />
+       </div>
+
+       {post.data.blocks.map((block: any) => (
+         <div class="editorial-block mb-12">
+            {block.type === 'text' && (
+              <div class="font-sans text-lg md:text-xl leading-loose text-white/80 space-y-6" set:html={block.content} />
+            )}
+            
+            {block.type === 'quote' && (
+              <blockquote class="font-serif text-3xl md:text-5xl italic border-l border-white/20 pl-10 my-24 py-2 text-white/90 leading-tight">
+                "{block.text}"
+              </blockquote>
+            )}
+            
+            {block.type === 'insight' && (
+              <div class="bg-white/[0.03] border border-white/10 p-10 my-16 relative overflow-hidden group">
+                <span class="absolute top-0 left-0 text-[9px] bg-white/10 px-3 py-1 tracking-[0.3em] text-white/50 uppercase">Insight</span>
+                <p class="font-sans text-base leading-relaxed text-white/80 italic tracking-wide">
+                  {block.text}
+                </p>
+              </div>
+            )}
+
+            {block.type === 'image' && (
+              <figure class="my-20 md:-mx-20 overflow-hidden">
+                <img src={block.src} alt={block.caption} class="lut-cinema w-full h-auto rounded-sm" />
+                {block.caption && (
+                  <figcaption class="text-center text-[10px] text-white/30 mt-6 font-sans tracking-[0.2em] uppercase">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+         </div>
+       ))}
+    </div>
+  </article>
+
+  <Footer />
+</body>
+</html>
+
+<style is:global>
+  .prose-custom p { margin-bottom: 2.2rem; }
+  .prose-custom h2 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.5rem; 
+    margin: 4.5rem 0 2rem; 
+    color: white; 
+    font-style: italic;
+  }
+</style>

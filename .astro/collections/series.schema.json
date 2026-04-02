@@ -1,0 +1,33 @@
+{
+  "$ref": "#/definitions/series",
+  "definitions": {
+    "series": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string",
+          "default": ""
+        },
+        "cover": {
+          "type": "string",
+          "default": ""
+        },
+        "parts": {
+          "type": "number",
+          "default": 1
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
